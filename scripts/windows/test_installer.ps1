@@ -1,5 +1,6 @@
 param(
-    [string]$Installer = "$PSScriptRoot\..\..\dist\ChessVision-Setup-x64.exe"
+    [string]$Installer = "$PSScriptRoot\..\..\dist\ChessVision-Setup-x64.exe",
+    [switch]$LongPath
 )
 
 # Run only on a machine without an existing installation. Never replace a user's shortcut.
@@ -11,6 +12,8 @@ if ((Test-Path -LiteralPath $reg) -or (Test-Path -LiteralPath $link)) {
     throw "Use a clean Windows test account with no ChessVision install or Start shortcut."
 }
 $temp = Join-Path ([IO.Path]::GetTempPath()) ("ChessVision test " + [guid]::NewGuid())
+# Regression case for Inno's temporary files inside nested package directories.
+if ($LongPath) { $temp = $temp.PadRight(159, 'x') }
 $app = Join-Path $temp "ChessVision.exe"
 $uninstaller = Join-Path $temp "unins000.exe"
 $settings = Join-Path $temp "config.json"

@@ -79,7 +79,8 @@ def add_runtime(stage: Path, app: Path) -> None:
     shutil.copytree(python / "Lib", app / "Lib", ignore=shutil.ignore_patterns(
         "site-packages", "test", "tests", "venv", "ensurepip", "tkinter", "idlelib", "turtledemo", "__pycache__",
     ))
-    (app / "python312._pth").write_text("Lib\nDLLs\nLib\\site-packages\nsrc\n", encoding="ascii")
+    # Keep nested package notices within Windows path limits under long profile names.
+    (app / "python312._pth").write_text("Lib\nDLLs\ndeps\nsrc\n", encoding="ascii")
 
     deps = stage / "deps"
     uv = ROOT / ".tools" / "uv.exe"
@@ -90,10 +91,11 @@ def add_runtime(stage: Path, app: Path) -> None:
     ], check=True)
     for dll in (deps / "Scripts").glob("*.dll"):
         shutil.copyfile(dll, app / dll.name)
-    packages = app / "Lib" / "site-packages"
+    packages = app / "deps"
     shutil.copytree(deps, packages, ignore=shutil.ignore_patterns(
         "PySide6", "Scripts", "bin", ".lock", "*.exe", "tests", "test", "__pycache__",
         "opencv_videoio_ffmpeg*.dll", "*.pyi", "*.lib", "*.pdb", "sboms",
+        "ort_format_model",  # Developer utilities for converting ONNX models.
     ))
     # Only ship Qt widgets, SVG support and the Windows/offscreen platform plugins.
     qt = deps / "PySide6"

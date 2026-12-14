@@ -36,7 +36,7 @@ jobs:
           .\scripts\windows\install_compiler.ps1
           .\.venv\Scripts\python.exe -m scripts.build_installer
       - name: Install, launch, reinstall and uninstall on Windows
-        run: .\scripts\windows\test_installer.ps1
+        run: .\scripts\windows\test_installer.ps1 -LongPath
       - name: Run regression tests without desktop access
         run: .\.venv\Scripts\python.exe -m pytest -q --durations=10
       - name: Check legal moves and recovery
