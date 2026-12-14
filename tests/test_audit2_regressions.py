@@ -639,11 +639,13 @@ def test_c2_h5_m4_m5_m6_hud_preview_pause_presets_layout_and_hotkeys(qapp, tmp_p
         "M4 REGRESSION: Exclusive speed QButtonGroup kept a preset checked in custom mode!"
     )
 
-    # M5: Deep HUD height stays compact (<= 630px), EvalBar width >= 26
+    # M5: Allow the Board page its natural height while bounding the rest of the HUD.
     win._apply_speed_preset("deep")
     QCoreApplication.processEvents()
     assert win.width() == HUD_WIDTH
-    assert win.height() <= 630, f"M5 REGRESSION: Deep HUD height {win.height()}px too tall!"
+    assert win._tabs.height() >= win._tabs.sizeHint().height()
+    assert win.height() - win._tabs.height() <= 450
+    assert win.height() <= 700
     assert win.eval_bar.width() >= 26
 
     # M6: Global Hotkeys checkbox exists and toggles config cleanly

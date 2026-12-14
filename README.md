@@ -1,12 +1,17 @@
-<a href="https://github.com/KarimEidou/chess-vision-overlay/releases/latest/download/ChessVision-Windows-x64.zip"><img src="docs/download-windows.svg" width="100%" alt="ChessVision Overlay — Download for Windows x64 (ZIP)"></a>
+<a href="https://github.com/KarimEidou/chess-vision-overlay/releases/latest/download/ChessVision-Windows-x64.zip">
+  <picture>
+    <source media="(max-width: 760px)" srcset="docs/download-mobile.svg">
+    <img src="docs/download-windows.svg" width="100%" alt="ChessVision Overlay — Download for Windows x64 (ZIP)">
+  </picture>
+</a>
 
 https://github.com/user-attachments/assets/f1a705a7-5eb2-4974-bd89-1597a54955a1
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> &nbsp; · &nbsp;
-  <a href="#keyboard-shortcuts">Shortcuts</a> &nbsp; · &nbsp;
-  <a href="https://github.com/KarimEidou/chess-vision-overlay/releases/latest">Release notes</a> &nbsp; · &nbsp;
-  <a href="VALIDATION.md">Test results</a>
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#keyboard-shortcuts">Shortcuts</a> ·
+  <a href="https://github.com/KarimEidou/chess-vision-overlay/releases/latest">Releases</a> ·
+  <a href="VALIDATION.md">Tests</a>
 </p>
 
 **ChessVision Overlay** reads a chessboard on your screen and draws Stockfish’s suggestions directly over the pieces. Compare up to three lines, preview the next reply, or switch to a compact move display. Piece recognition and analysis run locally on Windows.
@@ -43,7 +48,7 @@ PowerShell users can run `.\install.ps1` and `.\launch.ps1`. Add `-BootstrapUv` 
 
 ## Analyze a position
 
-<img src="docs/hud.png" width="262" align="right" alt="ChessVision showing Nf3, an evaluation of +0.38 and the arrow controls">
+<img src="docs/hud.png" width="33%" align="right" alt="ChessVision showing Nf3, an evaluation of +0.38 and the arrow controls">
 
 Keep the board unobstructed and aim for at least 320 pixels across. In **Board**, choose a monitor and check the orientation. If the position changes without an update, click **Rescan**.
 

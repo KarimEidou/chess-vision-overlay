@@ -83,7 +83,9 @@ def test_redesigned_hud_all_tabs_wiring_persistence_and_dimensions(qapp, tmp_pat
     assert f"v{__version__}" in win.windowTitle()
 
     assert win.width() == HUD_WIDTH <= 300
-    assert 580 <= win.height() <= 615
+    blitz_height = win.height()
+    assert blitz_height == win.centralWidget().sizeHint().height()
+    assert 400 <= blitz_height - win._tabs.height() <= 435
 
     # Version badge stays visible in Compact Mini Pill mode without overflowing 300px width
     win._apply_compact_mode(True, save=False)
@@ -103,6 +105,34 @@ def test_redesigned_hud_all_tabs_wiring_persistence_and_dimensions(qapp, tmp_pat
 
     # 2. Board tab controls: Orientation, Scan Frequency (1Hz -> 1000ms), Borders <-> Brackets, toggles
     win._tabs.setCurrentIndex(1)
+    QCoreApplication.processEvents()
+
+    def bounds(widget):
+        assert widget.isVisible()
+        rect = widget.rect().translated(widget.mapTo(win, widget.rect().topLeft()))
+        assert win.rect().contains(rect)
+        assert rect.height() >= widget.sizeHint().height()
+        return rect
+
+    rows = [
+        (win._cb_board_borders, win._cb_focus_board),
+        (win._cb_auto_flip, win._cb_continuous_scan),
+        (win._cb_ignore_cursor, win._cb_coordinates),
+        (win._cb_win,),
+        (win._auto_label,),
+    ]
+    bottom = bounds(win._freq_slider).bottom()
+    for row in rows:
+        rects = [bounds(widget) for widget in row]
+        assert min(r.top() for r in rects) - bottom - 1 >= 6
+        if len(rects) == 2:
+            assert rects[1].left() - rects[0].right() - 1 >= 12
+        bottom = max(r.bottom() for r in rects)
+    rescan, preview = bounds(win._rescan_btn), bounds(win._preview_ov_btn)
+    assert min(rescan.top(), preview.top()) - bottom - 1 >= 6
+    assert preview.left() - rescan.right() - 1 >= 10
+    assert max(rescan.bottom(), preview.bottom()) < bounds(win._footer).top()
+
     win._orientation_combo.setCurrentIndex(win._orientation_combo.findData("black"))
     assert win._config.vision.orientation_mode == "black"
     assert win._config.vision.auto_flip_board is False
@@ -166,12 +196,14 @@ def test_redesigned_hud_all_tabs_wiring_persistence_and_dimensions(qapp, tmp_pat
     assert reloaded.engine.depth == 14
     assert reloaded.engine.use_movetime is False
 
-    # Deep mode height stays <= 630px and shrinks back cleanly for Blitz
+    # Deep adds exactly one row and switching back restores the original height.
     win._apply_speed_preset("deep")
     QCoreApplication.processEvents()
-    assert win.height() <= 630
+    second, third = win._line_cards[1:]
+    assert third.isVisible()
+    assert win.height() == blitz_height + third.y() - second.y()
     win._apply_speed_preset("blitz")
     QCoreApplication.processEvents()
-    assert win.height() <= 605
+    assert win.height() == blitz_height
 
     win.close()
