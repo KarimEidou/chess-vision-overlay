@@ -1,7 +1,7 @@
-<a href="https://github.com/KarimEidou/chess-vision-overlay/releases/latest/download/ChessVision-Windows-x64.zip">
+<a href="https://github.com/KarimEidou/chess-vision-overlay/releases/latest/download/ChessVision-Setup-x64.exe">
   <picture>
     <source media="(max-width: 760px)" srcset="docs/download-mobile.svg">
-    <img src="docs/download-windows.svg" width="100%" alt="ChessVision Overlay — Download for Windows x64 (ZIP)">
+    <img src="docs/download-windows.svg" width="100%" alt="ChessVision Overlay — Download the Windows x64 installer (.exe)">
   </picture>
 </a>
 
@@ -18,8 +18,8 @@ https://github.com/user-attachments/assets/f1a705a7-5eb2-4974-bd89-1597a54955a1
 
 ## Quick start
 
-1. [**Download ChessVision for Windows x64**](https://github.com/KarimEidou/chess-vision-overlay/releases/latest/download/ChessVision-Windows-x64.zip) and choose **Extract All**. Pick a writable folder where you want to keep the app.
-2. Double-click **Start ChessVision.bat** beside the `app` folder. First launch needs internet access to set up Python 3.12, dependencies and Stockfish 19. No separate Python installation is required.
+1. [**Download the Windows installer**](https://github.com/KarimEidou/chess-vision-overlay/releases/latest/download/ChessVision-Setup-x64.exe) for Windows 10 or 11 x64. The 143 MB download includes Stockfish 19, Python and the board recognition model.
+2. Open **ChessVision-Setup-x64.exe**, click **Install**, then **Finish**. ChessVision opens automatically. You can launch it again from **Start → ChessVision Overlay**.
 3. Open a practice board. When ChessVision finds it, the best move appears as a green arrow. If you see several boards, click **Region** and select the one you want.
 
 > [!IMPORTANT]
@@ -28,9 +28,11 @@ https://github.com/user-attachments/assets/f1a705a7-5eb2-4974-bd89-1597a54955a1
 <details>
 <summary>Setup, updates and removal</summary>
 
-Keep **Start ChessVision.bat** and the `app` folder together. Launch from the extracted folder each time. The first run downloads [uv](https://github.com/astral-sh/uv/releases/tag/0.13.15) and the [official Stockfish 19 Windows x64 build](https://github.com/official-stockfish/Stockfish/releases/tag/sf_19). The installer verifies both archives against pinned SHA-256 hashes. You can select a different compatible local UCI engine in **Setup**.
+Setup installs into `%LOCALAPPDATA%\Programs\ChessVision Overlay` for your Windows account. Installation and first launch work offline. No administrator access or separate Python installation is required. You can select a different compatible UCI engine in **Setup**.
 
-To update, close the app and extract the next release into a fresh folder. To remove it, disable **Launch on Startup**, exit ChessVision, and remove the extracted folder and any shortcut you created. Save any studies you want to keep first.
+The installer is unsigned, so Windows may show an unknown-publisher warning. Download it from [GitHub Releases](https://github.com/KarimEidou/chess-vision-overlay/releases/latest). To verify your download, compare the result of `Get-FileHash .\ChessVision-Setup-x64.exe` in PowerShell with the [published SHA-256 checksum](https://github.com/KarimEidou/chess-vision-overlay/releases/latest/download/ChessVision-Setup-x64.exe.sha256).
+
+To update, close ChessVision and run the new installer. To uninstall, open **Windows Settings → Apps**, select **ChessVision Overlay** and choose **Uninstall**. Settings, studies, calibration and logs stay in the installation folder. The installer keeps any earlier ZIP or source installations separate.
 
 </details>
 
@@ -88,7 +90,7 @@ The HUD shows the move, evaluation from White's perspective, and side to move. A
 
 ## Local data
 
-Settings, logs, optional calibration data, and optional saved positions (`studies.jsonl`) stay in the project folder and are excluded from Git. Logs and studies may contain positions and local paths. Review any diagnostics before sharing them.
+Settings, logs, optional calibration data and saved positions (`studies.jsonl`) stay in the installation folder, or the checkout folder when running from source. Logs and studies may contain positions and local paths. Review any diagnostics before sharing them.
 
 ## Development and verification
 
@@ -109,7 +111,17 @@ The default tests use offscreen Qt, synthetic boards, mocked shortcuts and simul
 
 For model development, use a separate checkout. Install the `train` extra, run `python -m scripts.download_piece_sets` there to fetch all art and generate a manifest, then run `python -m scripts.train_piece_model`. Training replaces the model and its metadata.
 
-To build the Windows download from a Git checkout, run `python -m scripts.build_windows`. The command packages the committed files at `HEAD` and writes the ZIP and `SHA256SUMS.txt` to `dist`. Use `--ref v1.4.0` to build that release.
+### Build the Windows installer
+
+Use a Git checkout of this revision, x64 Python 3.12 and Visual Studio Build Tools with the x64 C++ toolchain and Windows SDK. The following commands prepare a local copy of uv, the Python dependencies and a portable Inno Setup compiler, then write the offline installer and its SHA-256 checksum to `dist`.
+
+```powershell
+.\install.ps1 -BootstrapUv -NoPause
+.\scripts\windows\install_compiler.ps1
+.\.venv\Scripts\python.exe -m scripts.build_installer
+```
+
+The build runs an offscreen check with the bundled runtime. On a clean Windows test account, `.\scripts\windows\test_installer.ps1` also checks installation, Start menu registration, reinstallation, settings preservation and removal. To build the optional first-run ZIP from a committed tree, run `python -m scripts.build_windows`.
 
 ## License
 

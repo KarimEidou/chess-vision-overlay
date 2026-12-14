@@ -1,0 +1,25 @@
+#include <windows.h>
+#include "version.h"
+1 ICON "ChessVision.ico"
+1 VERSIONINFO
+ FILEVERSION NUMERIC_VERSION
+ PRODUCTVERSION NUMERIC_VERSION
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "ChessVision Overlay"
+            VALUE "FileVersion", APP_VERSION
+            VALUE "OriginalFilename", "ChessVision.exe"
+            VALUE "ProductName", "ChessVision Overlay"
+            VALUE "ProductVersion", APP_VERSION
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

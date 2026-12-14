@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
-      - name: Build the Windows download and test its launcher
+      - name: Build the optional ZIP and test its launcher
         run: |
           python -m scripts.build_windows
           Expand-Archive -LiteralPath dist/ChessVision-Windows-x64.zip -DestinationPath "$env:RUNNER_TEMP/First launch"
@@ -30,7 +30,13 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & "$env:RUNNER_TEMP/First launch/app/.venv/Scripts/python.exe" -I -c "import chess_overlay; print(chess_overlay.__version__)"
       - name: Install and verify the model, engine and fixtures
-        run: .\install.ps1 -IncludeDev -NoPause
+        run: .\install.ps1 -BootstrapUv -IncludeDev -NoPause
+      - name: Compile the offline Windows installer
+        run: |
+          .\scripts\windows\install_compiler.ps1
+          .\.venv\Scripts\python.exe -m scripts.build_installer
+      - name: Install, launch, reinstall and uninstall on Windows
+        run: .\scripts\windows\test_installer.ps1
       - name: Run regression tests without desktop access
         run: .\.venv\Scripts\python.exe -m pytest -q --durations=10
       - name: Check legal moves and recovery
