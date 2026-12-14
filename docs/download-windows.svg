@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="176" viewBox="0 0 1120 176">
+  <title>ChessVision Overlay — Download for Windows x64</title>
+  <desc>Analyze your practice board locally with Stockfish. Download the Windows ZIP.</desc>
+  <defs>
+    <linearGradient id="felt" x2="1" y2="0.12">
+      <stop stop-color="#0d1d20"/>
+      <stop offset=".66" stop-color="#1d3937"/>
+      <stop offset="1" stop-color="#254840"/>
+    </linearGradient>
+    <pattern id="board" width="88" height="88" patternUnits="userSpaceOnUse">
+      <path fill="#b8ffdf" opacity=".06" d="M0 0h44v44H0zM44 44h44v44H44z"/>
+      <path stroke="#b8ffdf" opacity=".28" stroke-width="1.4" d="M40 44h8m-4-4v8"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="#fff" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="taper"><rect width="1120" height="176" fill="url(#fade)"/></mask>
+  </defs>
+  <rect width="1120" height="176" rx="20" fill="url(#felt)"/>
+  <rect width="1120" height="176" rx="20" fill="url(#board)" mask="url(#taper)"/>
+  <g transform="translate(44 44)">
+    <rect width="88" height="88" rx="23" fill="#f38163"/>
+    <path d="M27 69c.5-9 4-13 11-18 4-3 7-8 7-14l-11 7-6 7-8-3-3-8 9-11 6-9-1-9 9 6 7-3 2 7c14 6 19 22 18 48z" fill="#122021"/>
+    <path d="M27 69h41" stroke="#122021" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="34" cy="30" r="2.2" fill="#f38163"/>
+    <path d="M51 28q10 9 10 29" stroke="#f38163" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  </g>
+  <g font-family="Segoe UI,DejaVu Sans,Arial,sans-serif">
+    <text x="158" y="85" fill="#fff7e9" font-size="52" font-weight="700" letter-spacing="-2" textLength="270" lengthAdjust="spacingAndGlyphs">ChessVision</text>
+    <text x="441" y="85" font-size="52" font-family="Georgia,DejaVu Serif,serif" font-style="italic" fill="#ff9879" letter-spacing="-2" textLength="178" lengthAdjust="spacingAndGlyphs">Overlay</text>
+    <text x="161" y="124" fill="#d0e2da" font-size="23" textLength="476" lengthAdjust="spacingAndGlyphs">Local Stockfish analysis on your practice board</text>
+    <rect x="716" y="45" width="360" height="86" rx="15" fill="#ff9476"/>
+    <path d="M759 69v26m-11-11 11 11 11-11m-26 16v6h30v-6" fill="none" stroke="#111f20" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="795" y="84" font-size="23" font-weight="700" fill="#111f20" letter-spacing="-.6" textLength="249" lengthAdjust="spacingAndGlyphs">Download for Windows</text>
+    <text x="796" y="110" font-size="17" fill="#2a3632" font-weight="600" letter-spacing="1.4">64-BIT  ·  ZIP</text>
+  </g>
+</svg>

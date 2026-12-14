@@ -1,0 +1,39 @@
+name: Windows tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+      - name: Build the Windows download and test its launcher
+        run: |
+          python -m scripts.build_windows
+          Expand-Archive -LiteralPath dist/ChessVision-Windows-x64.zip -DestinationPath "$env:RUNNER_TEMP/First launch"
+          & "$env:RUNNER_TEMP/First launch/Start ChessVision.bat" --setup-only
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & "$env:RUNNER_TEMP/First launch/app/.venv/Scripts/python.exe" -I -c "import chess_overlay; print(chess_overlay.__version__)"
+      - name: Install and verify the model, engine and fixtures
+        run: .\install.ps1 -IncludeDev -NoPause
+      - name: Run regression tests without desktop access
+        run: .\.venv\Scripts\python.exe -m pytest -q --durations=10
+      - name: Check legal moves and recovery
+        run: .\.venv\Scripts\python.exe -m scripts.replay_checks
+      - name: Exercise both orientations with a simulated pointer
+        run: .\.venv\Scripts\python.exe -m scripts.stress_overlay --games 2 --plies 12

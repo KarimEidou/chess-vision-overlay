@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chess-vision-overlay"
+version = "1.4.0"
+description = "External real-time screen chessboard recognizer, Stockfish analyzer, and modern visual overlay"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+requires-python = ">=3.12"
+dependencies = [
+    "PySide6>=6.7.0",
+    "opencv-python-headless>=4.10.0",
+    "numpy>=1.26.0",
+    "pillow>=10.3.0",
+    "mss>=9.0.1",
+    "dxcam>=0.3.0; sys_platform == 'win32'",
+    "python-chess>=1.10.0",
+    "onnxruntime>=1.18.0",
+    "msvc-runtime>=14.40; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+train = [
+    "torch>=2.3.0",
+    "onnx>=1.16.0",
+    "onnxscript>=0.1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+markers = ["live_capture: requires an interactive Windows desktop and reads a small screen region"]
+addopts = "-m 'not live_capture'"

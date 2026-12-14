@@ -1,0 +1,47 @@
+# Local installation, build products and Python caches
+/.tools/
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/.pytest_cache/
+/.ruff_cache/
+/.mypy_cache/
+.coverage*
+/htmlcov/
+/build/
+/dist/
+/.vscode/
+/.idea/
+Thumbs.db
+.DS_Store
+
+# Private state, captures and local test output
+/config.json
+/config*.tmp
+*.log
+*.log.*
+*.npz
+*.pgn
+*.fen
+/reports/
+/tests/vortex_*.png
+/studies/
+studies.jsonl
+/before.txt
+/after.txt
+/*-tests.txt
+.env
+.env.*
+*.key
+*.pem
+
+# External programs, archives and optional training corpus
+/assets/engine/
+/assets/training_sets/
+*.exe
+*.dll
+*.zip
+*.7z
+*.tar.gz
